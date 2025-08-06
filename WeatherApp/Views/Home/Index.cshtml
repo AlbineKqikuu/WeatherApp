@@ -1,0 +1,32 @@
+﻿@model WeatherApp.Models.WeatherViewModel
+@{
+    ViewData["Title"] = "Weather";
+}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form asp-action="Index" method="post" class="mb-4">
+                <div class="input-group input-group-lg">
+                    <input type="text" name="city" class="form-control" placeholder="Enter city name..." value="@(Model?.City ?? "")" required />
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+            </form>
+            @if (!string.IsNullOrEmpty(Model?.Error))
+            {
+                <div class="alert alert-danger text-center">@Model.Error</div>
+            }
+            @if (!string.IsNullOrEmpty(Model?.City) && string.IsNullOrEmpty(Model?.Error))
+            {
+                <div class="weather-card text-center">
+                    <h2 class="mb-2">@Model.City, @Model.Country</h2>
+                    <div class="temp">@Model.Temperature&deg;C</div>
+                    <div class="desc mb-2">@Model.WeatherDescription</div>
+                    <div class="details row">
+                        <div class="col-6 text-start">Wind: <b>@Model.WindSpeed km/h</b></div>
+                    </div>
+                    <div class="mt-3 small text-muted">@Model.Date.ToString("dddd, MMM d, yyyy HH:mm")</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
